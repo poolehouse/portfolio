@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Caleb Poole — engineer, cybersecurity student, and builder of local AI and Reticulum mesh networking projects.">
-    <meta name="theme-color" content="#0b1120">
+    <meta name="theme-color" content="#080e1a">
     <title>Caleb Poole | Engineer &amp; Cybersecurity</title>
+    <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -25,15 +27,91 @@
 
     <main id="main">
         <section id="hero">
-            <div class="hero-content">
-                <span class="eyebrow">engineer &middot; cybersecurity &middot; mesh networks</span>
-                <h1>Caleb Poole</h1>
-                <h2>From Engineer to Cyber</h2>
-                <p class="tagline">Learning any new technologies that catch my attention. Currently engaged in A.I. Engineering and projects involving the Reticulum Stack.</p>
-                <div class="hero-actions">
-                    <a href="#projects" class="cta-button">View My Work</a>
-                    <a href="#contact" class="cta-button secondary">Get In Touch</a>
+            <svg class="mesh" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <g class="mesh-links">
+                    <line x1="70" y1="120" x2="180" y2="300"/>
+                    <line x1="70" y1="120" x2="300" y2="170"/>
+                    <line x1="180" y1="300" x2="300" y2="170"/>
+                    <line x1="180" y1="300" x2="340" y2="470"/>
+                    <line x1="110" y1="600" x2="340" y2="470"/>
+                    <line x1="110" y1="600" x2="240" y2="740"/>
+                    <line x1="300" y1="170" x2="480" y2="90"/>
+                    <line x1="300" y1="170" x2="520" y2="330"/>
+                    <line x1="340" y1="470" x2="520" y2="330"/>
+                    <line x1="340" y1="470" x2="430" y2="680"/>
+                    <line x1="480" y1="90" x2="760" y2="150"/>
+                    <line x1="520" y1="330" x2="640" y2="540"/>
+                    <line x1="520" y1="330" x2="720" y2="410"/>
+                    <line x1="430" y1="680" x2="640" y2="540"/>
+                    <line x1="430" y1="680" x2="610" y2="760"/>
+                    <line x1="640" y1="540" x2="860" y2="620"/>
+                    <line x1="640" y1="540" x2="610" y2="760"/>
+                    <line x1="760" y1="150" x2="720" y2="410"/>
+                    <line x1="760" y1="150" x2="940" y2="250"/>
+                    <line x1="720" y1="410" x2="940" y2="250"/>
+                    <line x1="720" y1="410" x2="1040" y2="470"/>
+                    <line x1="860" y1="620" x2="1040" y2="470"/>
+                    <line x1="860" y1="620" x2="1090" y2="700"/>
+                    <line x1="940" y1="250" x2="1150" y2="120"/>
+                    <line x1="940" y1="250" x2="1040" y2="470"/>
+                    <line x1="1040" y1="470" x2="1090" y2="700"/>
+                </g>
+                <g class="mesh-nodes">
+                    <circle class="node" cx="70" cy="120" r="2.5"/>
+                    <circle class="node" cx="180" cy="300" r="2.5"/>
+                    <circle class="node" cx="110" cy="600" r="2.5"/>
+                    <circle class="node" cx="300" cy="170" r="2.5"/>
+                    <circle class="node" cx="340" cy="470" r="2.5"/>
+                    <circle class="node" cx="480" cy="90" r="2.5"/>
+                    <circle class="node" cx="520" cy="330" r="2.5"/>
+                    <circle class="node" cx="430" cy="680" r="2.5"/>
+                    <circle class="node" cx="640" cy="540" r="2.5"/>
+                    <circle class="node" cx="760" cy="150" r="2.5"/>
+                    <circle class="node" cx="720" cy="410" r="2.5"/>
+                    <circle class="node" cx="860" cy="620" r="2.5"/>
+                    <circle class="node" cx="940" cy="250" r="2.5"/>
+                    <circle class="node" cx="1040" cy="470" r="2.5"/>
+                    <circle class="node" cx="1150" cy="120" r="2.5"/>
+                    <circle class="node" cx="1090" cy="700" r="2.5"/>
+                    <circle class="node" cx="240" cy="740" r="2.5"/>
+                    <circle class="node" cx="610" cy="760" r="2.5"/>
+                    <circle class="node-halo" cx="300" cy="170" r="9"/>
+                    <circle class="node-halo" cx="720" cy="410" r="9"/>
+                    <circle class="node-halo" cx="1040" cy="470" r="9"/>
+                </g>
+            </svg>
+
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <span class="eyebrow">engineer &middot; cybersecurity &middot; mesh networks<span class="cursor" aria-hidden="true"></span></span>
+                    <h1>Caleb Poole</h1>
+                    <h2>From Engineer to Cyber</h2>
+                    <p class="tagline">Learning any new technologies that catch my attention. Currently engaged in A.I. Engineering and projects involving the Reticulum Stack.</p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="cta-button">View My Work</a>
+                        <a href="#contact" class="cta-button secondary">Get In Touch</a>
+                    </div>
                 </div>
+
+                <aside class="status-card" aria-label="Current status">
+                    <div class="status-card__bar">
+                        <span class="led" aria-hidden="true"></span>
+                        system.status
+                        <span class="status-card__id">// online</span>
+                    </div>
+                    <div class="status-row">
+                        <span class="status-label">STATUS</span>
+                        <span class="status-value"><span class="led" aria-hidden="true"></span>Open to opportunities</span>
+                    </div>
+                    <div class="status-row">
+                        <span class="status-label">FOCUS</span>
+                        <span class="status-value">Local AI &middot; Reticulum &middot; MANET</span>
+                    </div>
+                    <div class="status-row">
+                        <span class="status-label">STUDYING</span>
+                        <span class="status-value">Cyber Security</span>
+                    </div>
+                </aside>
             </div>
         </section>
 
