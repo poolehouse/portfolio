@@ -3,13 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <meta name="description" content="Caleb Poole — engineer, cybersecurity student, and builder of local AI and Reticulum mesh networking projects.">
+    <meta name="theme-color" content="#0b1120">
+    <title>Caleb Poole | Engineer &amp; Cybersecurity</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header>
         <nav>
-            <div class="logo">Poolehouse</div>
+            <a href="#hero" class="logo"><span class="prompt">$</span>poolehouse</a>
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
@@ -19,13 +23,17 @@
         </nav>
     </header>
 
-    <main>
+    <main id="main">
         <section id="hero">
             <div class="hero-content">
+                <span class="eyebrow">engineer &middot; cybersecurity &middot; mesh networks</span>
                 <h1>Caleb Poole</h1>
                 <h2>From Engineer to Cyber</h2>
-                <p class="tagline">Learning any new technologies that catch my attention. Currently engaged in A.I. Engineering and Projects involving the Reticulum Stack.</p>
-                <a href="#projects" class="cta-button">View My Work</a>
+                <p class="tagline">Learning any new technologies that catch my attention. Currently engaged in A.I. Engineering and projects involving the Reticulum Stack.</p>
+                <div class="hero-actions">
+                    <a href="#projects" class="cta-button">View My Work</a>
+                    <a href="#contact" class="cta-button secondary">Get In Touch</a>
+                </div>
             </div>
         </section>
 
@@ -33,8 +41,7 @@
             <div class="container">
                 <h2 class="section-title">About Me</h2>
                 <p class="about-text">
-                    I started my professional career as a Combat Engineer. I've always been interested in technology, and am currently enrolled in a degree program for cyber security. I do projects on my own time developing OSINT and SIGINT platforms for my personal use in non-profit work. 
-            I am working on Local A.I. Engineering, Reticulum Ad-hoc Mesh Nets, creating a MANET fleet, and many other kinetic projects that interst me.
+                    I started my professional career as a <strong>Combat Engineer</strong>. I've always been interested in technology, and am currently enrolled in a degree program for <strong>cyber security</strong>. I do projects on my own time developing OSINT and SIGINT platforms for my personal use in non-profit work. I am working on local A.I. engineering, Reticulum ad-hoc mesh nets, creating a MANET fleet, and many other kinetic projects that interest me.
                 </p>
             </div>
         </section>
@@ -44,9 +51,7 @@
                 <h2 class="section-title">My Projects</h2>
                 <div class="projects-grid">
                     <article class="project-card">
-                        <div class="project-image">
-                            <img src="images/placeholder.png" alt="Project placeholder">
-                        </div>
+                        <div class="project-image" aria-hidden="true">01</div>
                         <div class="project-info">
                             <h3>Recipes</h3>
                             <p>A basic recipe website built with HTML. My first project from The Odin Project Foundations.</p>
@@ -58,9 +63,7 @@
                     </article>
 
                     <article class="project-card">
-                        <div class="project-image">
-                            <img src="images/placeholder.png" alt="Project placeholder">
-                        </div>
+                        <div class="project-image" aria-hidden="true">02</div>
                         <div class="project-info">
                             <h3>Landing Page</h3>
                             <p>A landing page built with HTML and CSS focusing on Flexbox layout techniques.</p>
@@ -72,9 +75,7 @@
                     </article>
 
                     <article class="project-card">
-                        <div class="project-image">
-                            <img src="images/placeholder.png" alt="Project placeholder">
-                        </div>
+                        <div class="project-image" aria-hidden="true">03</div>
                         <div class="project-info">
                             <h3>Rock Paper Scissors</h3>
                             <p>An interactive Rock Paper Scissors game built with JavaScript.</p>
@@ -90,12 +91,15 @@
 
         <section id="skills">
             <div class="container">
-                <h2 class="section-title">Skills & Technologies</h2>
+                <h2 class="section-title">Skills &amp; Technologies</h2>
                 <ul class="skills-list">
                     <li>HTML5</li>
                     <li>CSS3</li>
-                    <li>Git & GitHub</li>
                     <li>JavaScript (Learning)</li>
+                    <li>Git &amp; GitHub</li>
+                    <li>Linux</li>
+                    <li>Networking</li>
+                    <li>Reticulum</li>
                 </ul>
             </div>
         </section>
@@ -103,11 +107,13 @@
         <section id="contact">
             <div class="container">
                 <h2 class="section-title">Get In Touch</h2>
-                <p class="contact-text">Feel free to reach out if you'd like to connect!</p>
-                <div class="contact-links">
-                    <a href="https://github.com/" target="_blank" class="contact-link">GitHub</a>
-                    <a href="mailto:your.email@example.com" class="contact-link">Email</a>
-                    <a href="https://www.linkedin.com/" target="_blank" class="contact-link">LinkedIn</a>
+                <div class="contact-panel">
+                    <p class="contact-text">Feel free to reach out if you'd like to connect!</p>
+                    <div class="contact-links">
+                        <a href="https://github.com/poolehouse" target="_blank" rel="noopener noreferrer" class="contact-link">GitHub</a>
+                        <a href="mailto:your.email@example.com" class="contact-link">Email</a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-link">LinkedIn</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -115,7 +121,7 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 [Your Name]. All rights reserved.</p>
+            <p>&copy; 2026 Caleb Poole <span class="accent">//</span> Built with HTML &amp; CSS</p>
         </div>
     </footer>
 </body>
