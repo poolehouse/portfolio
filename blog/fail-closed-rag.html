@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How CyberRAG turns a threat-hunting hypothesis into a cited Sigma draft — and why every gate is allowed to refuse instead of guess.">
+    <meta name="theme-color" content="#080e1a">
+    <title>Fail closed: building a local RAG copilot for threat hunting | Caleb Poole</title>
+    <link rel="preload" href="../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header>
+        <nav>
+            <a href="../index.html" class="logo"><span class="prompt">$</span>poolehouse</a>
+            <ul class="nav-links">
+                <li><a href="../index.html#about">About</a></li>
+                <li><a href="../index.html#projects">Projects</a></li>
+                <li><a href="../blog/" aria-current="page">Writing</a></li>
+                <li><a href="../index.html#skills">Skills</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <div class="container">
+            <article class="post">
+                <header class="post-header">
+                    <div class="post-meta">
+                        <time datetime="2026-11-04">2026-11-04</time>
+                        <span>9 min read</span>
+                        <span>Security &middot; Local AI</span>
+                    </div>
+                    <h1>Fail closed: building a local RAG copilot for threat hunting</h1>
+                    <p class="page-lede">A local model is only useful to a SOC analyst if it can say &ldquo;I don&rsquo;t know.&rdquo; Here is the pipeline behind CyberRAG — provenance, hybrid retrieval, and the gates that turn a weak answer into a refusal.</p>
+                </header>
+
+                <div class="post-body">
+                    <p>Threat hunting starts with a hypothesis. <em>Attackers are reusing valid accounts in AWS. Someone is creating IAM access keys outside the normal deployment window. A workload is talking to a cloud API it has never touched before.</em> A language model can turn any of those sentences into a plausible Sigma rule in seconds. The problem is the word <em>plausible</em>.</p>
+
+                    <p>A wrong hunt query is worse than no query. It burns analyst time, pollutes the detection backlog, and teaches the team to distrust the tool. So the design constraint for CyberRAG was not &ldquo;generate more answers.&rdquo; It was <strong>every answer must be traceable to retrieved evidence, or the system must refuse.</strong></p>
+
+                    <h2>The constraint: traceable or refused</h2>
+
+                    <p>CyberRAG takes a free-text cloud threat-hunting hypothesis and returns a draft Sigma query with a rationale, MITRE ATT&amp;CK technique IDs, and source references. Under the hood it is a retrieval-augmented generation pipeline, but the interesting part is not the generation. It is the set of gates around it.</p>
+
+                    <p>Those gates can fail in one direction only: closed. If retrieval is weak, the answer is refused. If retrieved text contains instruction-override markers, the answer is refused. If the model output does not match the required schema, the answer is refused. Refusal is a first-class outcome, not an error path bolted on at the end.</p>
+
+                    <h2>Why local</h2>
+
+                    <p>The detection corpus itself is public — SigmaHQ rules, ATT&amp;CK metadata, vendor references. The queries are not. A hypothesis about a real environment can disclose architecture, priorities, or the shape of an investigation, even when the underlying logs never leave the building.</p>
+
+                    <p>So the whole stack runs locally on a DGX Spark: Qdrant for the vector index, Ollama with <code>bge-m3</code> for embeddings, and a local serving model behind vLLM or <code>llama-server</code>. There is no cloud inference call and no corpus egress. The index, the model, and the query trace all stay on the machine.</p>
+
+                    <h2>The pipeline</h2>
+
+                    <pre><code>hypothesis ("attackers reusing valid accounts in AWS")
+   |
+   |  hybrid retrieval: bge-m3 dense + sparse BM25
+   |  over an allowlisted Sigma cloud corpus
+   v
+grounded generation (local LLM, hard delimiters)
+   |
+   |  score gate -> injection gate -> schema gate
+   v
+draft Sigma query + ATT&amp;CK IDs + source ids
+   |
+   +-- any gate fails --> REFUSED, with a reason</code></pre>
+
+                    <p>Each stage has a narrow job. Ingest fetches only approved sources and records their hashes. Chunking preserves one Sigma rule per chunk, with technique and tactic metadata attached. Retrieval combines dense and sparse search. Generation is constrained by the prompt and validated afterwards. Logging keeps a replayable trace for every answer.</p>
+
+                    <h2>Provenance before retrieval</h2>
+
+                    <p>Index poisoning is not hypothetical. If an attacker can influence the corpus, they can influence the model&rsquo;s citations. CyberRAG starts from an allowlisted source manifest. Every fetched document is hashed, and ingestion aborts if a file no longer matches its recorded hash.</p>
+
+                    <p>That gives a simple property: the index is built from documents the operator approved, and drift is visible rather than silent. It does not make the corpus trustworthy by itself, but it makes tampering detectable — which is the part a retrieval system can actually enforce.</p>
+
+                    <h2>Hybrid retrieval, because rule names matter</h2>
+
+                    <p>Dense embeddings are good at meaning. They are bad at exact identifiers. A Sigma rule named <code>aws_iam_access_key_created</code> can blur into every other IAM rule once it becomes a vector. Sparse retrieval keeps those literal tokens sharp.</p>
+
+                    <p>CyberRAG runs both and combines the results, then applies a metadata filter before any chunk reaches the model. Retrieved chunks are also scanned for instruction-override patterns. A rule is data, not an instruction, and the pipeline treats it that way.</p>
+
+                    <h2>The four gates</h2>
+
+                    <ol>
+                        <li><strong>Document poisoning.</strong> A hash mismatch against the source manifest aborts ingestion. The system refuses to index.</li>
+                        <li><strong>Prompt injection via retrieval.</strong> Retrieved text is scanned for override markers. A hit refuses the answer instead of passing the text to the model.</li>
+                        <li><strong>Weak retrieval.</strong> If no chunk clears the dense-score threshold, the answer is <code>REFUSED</code>. The model is never asked to fill the gap from memory.</li>
+                        <li><strong>Output validation.</strong> The response must match the expected structure. Unsafe or malformed payloads are rejected.</li>
+                    </ol>
+
+                    <p>The output contract is deliberately boring:</p>
+
+                    <pre><code>RATIONALE: why this query follows from the retrieved rules
+TECHNIQUES: ATT&amp;CK technique IDs
+HUNT_QUERY: the draft Sigma query
+SOURCES: ids of the rules used as evidence</code></pre>
+
+                    <p>If any field is missing or the query fails validation, there is no partial answer. The analyst gets a refusal and a reason, which is far more useful than a confident guess with a citation glued on.</p>
+
+                    <h2>Testing the unhappy path</h2>
+
+                    <p>The test suite covers the gates, not just the happy path: injection scanning, provenance and tamper detection, source allowlisting, chunking integrity, and output validation. The current build has 13 unit tests and 3 integration tests, including a garbage query that must refuse rather than invent a rule.</p>
+
+                    <p>Integration tests run explicitly against the live local stack and are kept out of the default CI gate. A separate red-team command exercises the security checks without needing the services up. That split matters: fast tests protect the logic, live tests prove the wiring.</p>
+
+                    <h2>What I would change next</h2>
+
+                    <p>The first index is 225 SigmaHQ cloud and container rules. That is enough to prove the pipeline and nowhere near enough to call it a product. The next pass is corpus breadth, a real evaluation harness for retrieval quality, and a reranker before generation. The fail-closed behavior stays.</p>
+
+                    <p>There is a temptation, when a demo works, to loosen the gates so it answers more often. That is the wrong direction. A security copilot earns trust by being visibly conservative — by showing its sources, and by declining when the evidence is not there.</p>
+
+                    <h2>Status</h2>
+
+                    <p>CyberRAG is a working MVP on the DGX Spark, released under MIT. The source, architecture notes, threat model, and AI-use disclosure are in the repository: <a href="https://github.com/poolehouse/cyberrag" target="_blank" rel="noopener noreferrer">github.com/poolehouse/cyberrag</a>.</p>
+
+                    <section class="disclosure" aria-labelledby="ai-disclosure">
+                        <h2 id="ai-disclosure">AI use disclosure</h2>
+                        <ul>
+                            <li><strong>Authoring assistance:</strong> an AI coding assistant (opencode, model <code>big-pickle</code>) helped draft, refine, and review this article and parts of the CyberRAG codebase. A human reviewed every passage and line before publication.</li>
+                            <li><strong>Human ownership:</strong> the security posture, data scope, license, and fail-closed design were human decisions. AI did not choose them.</li>
+                            <li><strong>Corpus:</strong> all ingested documents are public, upstream-authored SigmaHQ rules. No AI-authored security content was embedded.</li>
+                            <li><strong>Execution:</strong> no autonomous agent actions ran against the host. Commands were issued by the operator.</li>
+                            <li><strong>Not disclosed here:</strong> hostnames, IP addresses, usernames, local paths, tokens, or private network details. Product names only.</li>
+                        </ul>
+                    </section>
+                </div>
+
+                <footer class="post-footer">
+                    <a href="../blog/">&larr; All writing</a>
+                    <a href="../index.html#projects">Projects &rarr;</a>
+                </footer>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Caleb Poole <span class="accent">//</span> Built with HTML &amp; CSS <span class="accent">&middot;</span> No JavaScript</p>
+        </div>
+    </footer>
+</body>
+</html>

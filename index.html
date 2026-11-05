@@ -19,6 +19,7 @@
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#writing">Writing</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -131,23 +132,40 @@
                     <article class="project-card">
                         <div class="project-image" aria-hidden="true">01</div>
                         <div class="project-info">
-                            <h3>Recipes</h3>
-                            <p>A basic recipe website built with HTML. My first project from The Odin Project Foundations.</p>
-                            <div class="project-links">
-                                <a href="#" class="project-link">Live Demo</a>
-                                <a href="#" class="project-link">GitHub</a>
+                            <div class="project-meta">
+                                <span class="badge badge--progress">In progress</span>
+                                <span class="project-kind">// field mesh</span>
                             </div>
+                            <h3>MANET-Reticulum</h3>
+                            <p>A 12-operator field mesh for disconnected environments — OpenMANET Wi-Fi HaLow nodes, LoRa fallback, solar-powered relay sites, and ATAK as the shared endpoint. A containerised Reticulum lab validates routing and transport before any hardware is ordered.</p>
+                            <ul class="tag-list" aria-label="Technologies">
+                                <li>Reticulum</li>
+                                <li>Wi-Fi HaLow</li>
+                                <li>LoRa</li>
+                                <li>Docker</li>
+                                <li>ATAK</li>
+                            </ul>
+                            <p class="project-status-note">Design and lab validated &middot; hardware pending</p>
                         </div>
                     </article>
 
                     <article class="project-card">
                         <div class="project-image" aria-hidden="true">02</div>
                         <div class="project-info">
-                            <h3>Landing Page</h3>
-                            <p>A landing page built with HTML and CSS focusing on Flexbox layout techniques.</p>
+                            <div class="project-meta">
+                                <span class="badge badge--live">Live &middot; MIT</span>
+                                <span class="project-kind">// infra audit</span>
+                            </div>
+                            <h3>minecraft-bumcraft-audit</h3>
+                            <p>A full-scope audit of a 105-mod Forge 1.20.1 server: sanitised configs, crash analysis, and an architecture write-up. Ships a FastAPI RCON proxy and an async Ollama bot that turns in-game <code>!build</code> commands into executed Minecraft commands with undo history.</p>
+                            <ul class="tag-list" aria-label="Technologies">
+                                <li>Python</li>
+                                <li>FastAPI</li>
+                                <li>Docker</li>
+                                <li>Ollama</li>
+                            </ul>
                             <div class="project-links">
-                                <a href="#" class="project-link">Live Demo</a>
-                                <a href="#" class="project-link">GitHub</a>
+                                <a href="https://github.com/poolehouse/minecraft-bumcraft-audit" target="_blank" rel="noopener noreferrer" class="project-link">GitHub</a>
                             </div>
                         </div>
                     </article>
@@ -155,11 +173,22 @@
                     <article class="project-card">
                         <div class="project-image" aria-hidden="true">03</div>
                         <div class="project-info">
-                            <h3>Rock Paper Scissors</h3>
-                            <p>An interactive Rock Paper Scissors game built with JavaScript.</p>
+                            <div class="project-meta">
+                                <span class="badge badge--progress">In progress</span>
+                                <span class="project-kind">// learning platform</span>
+                            </div>
+                            <h3>Odin Suite</h3>
+                            <p>A specification-first rebuild of The Odin Project as one living platform: a Vite/React hub that mounts vanilla HTML/CSS/JS projects in isolated iframes and React projects as native routes, with headless JavaScript and Ruby runners, a test dashboard, and a four-gate protocol for agent-assisted work. <code>odin-recipes</code> is the first published curriculum project.</p>
+                            <ul class="tag-list" aria-label="Technologies">
+                                <li>HTML/CSS</li>
+                                <li>React</li>
+                                <li>Vite</li>
+                                <li>Rails</li>
+                                <li>PostgreSQL</li>
+                            </ul>
                             <div class="project-links">
-                                <a href="#" class="project-link">Live Demo</a>
-                                <a href="#" class="project-link">GitHub</a>
+                                <a href="https://poolehouse.github.io/odin-recipes/" target="_blank" rel="noopener noreferrer" class="project-link">Live demo</a>
+                                <a href="https://github.com/poolehouse/odin-recipes" target="_blank" rel="noopener noreferrer" class="project-link">GitHub</a>
                             </div>
                         </div>
                     </article>
@@ -167,17 +196,44 @@
             </div>
         </section>
 
+        <section id="writing">
+            <div class="container">
+                <h2 class="section-title">Writing</h2>
+                <div class="post-list post-list--home">
+                    <a class="post-item" href="blog/fail-closed-rag.html">
+                        <div class="post-item__date">2026-11-04</div>
+                        <div class="post-item__body">
+                            <h3>Fail closed: building a local RAG copilot for threat hunting</h3>
+                            <p>What it takes to make a local LLM refuse instead of guess — provenance, hybrid retrieval, output schema, and the gates that stop a bad answer.</p>
+                        </div>
+                        <div class="post-item__arrow" aria-hidden="true">&rarr;</div>
+                    </a>
+                </div>
+                <p class="writing-more"><a href="blog/">All writing</a></p>
+            </div>
+        </section>
+
         <section id="skills">
             <div class="container">
                 <h2 class="section-title">Skills &amp; Technologies</h2>
                 <ul class="skills-list">
+                    <li>Linux</li>
+                    <li>Docker</li>
+                    <li>Python</li>
+                    <li>FastAPI</li>
+                    <li>Networking</li>
+                    <li>802.11s &middot; BATMAN-V</li>
+                    <li>Reticulum</li>
+                    <li>Wi-Fi HaLow</li>
+                    <li>LoRa</li>
+                    <li>ATAK</li>
+                    <li>Git &amp; GitHub</li>
                     <li>HTML5</li>
                     <li>CSS3</li>
                     <li>JavaScript (Learning)</li>
-                    <li>Git &amp; GitHub</li>
-                    <li>Linux</li>
-                    <li>Networking</li>
-                    <li>Reticulum</li>
+                    <li>React (Learning)</li>
+                    <li>PostgreSQL (Learning)</li>
+                    <li>Ollama &middot; Local LLMs</li>
                 </ul>
             </div>
         </section>
@@ -186,11 +242,9 @@
             <div class="container">
                 <h2 class="section-title">Get In Touch</h2>
                 <div class="contact-panel">
-                    <p class="contact-text">Feel free to reach out if you'd like to connect!</p>
+                    <p class="contact-text">The fastest way to reach me is on GitHub — issues, pull requests, and messages are all welcome.</p>
                     <div class="contact-links">
                         <a href="https://github.com/poolehouse" target="_blank" rel="noopener noreferrer" class="contact-link">GitHub</a>
-                        <a href="mailto:your.email@example.com" class="contact-link">Email</a>
-                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-link">LinkedIn</a>
                     </div>
                 </div>
             </div>
@@ -199,7 +253,7 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 Caleb Poole <span class="accent">//</span> Built with HTML &amp; CSS</p>
+            <p>&copy; 2026 Caleb Poole <span class="accent">//</span> Built with HTML &amp; CSS <span class="accent">&middot;</span> No JavaScript</p>
         </div>
     </footer>
 </body>
